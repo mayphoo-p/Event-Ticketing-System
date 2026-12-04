@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChainTicket Customer</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="customer.html">DEVENT</a>
+    <nav>
+      <a class="nav-link active" href="customer.html">Customer View</a>
+    </nav>
+    <button id="connectWalletButton" class="primary-button">Connect Wallet</button>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="tag">CUSTOMER</span>
+        <h1>Book event tickets securely with ETH.</h1>
+        <p>Connect a buyer wallet, choose an event, and store the booking on the blockchain.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <div>
+          <span class="tag">DISCOVER</span>
+          <h2>Available Events</h2>
+        </div>
+        <button id="refreshEventsButton" class="secondary-button">Refresh</button>
+      </div>
+
+      <div id="customerEventsGrid" class="card-grid"></div>
+
+      <div id="customerEmptyState" class="empty-state">
+        <h3>No events available</h3>
+        <p>The organizer must create an event first.</p>
+      </div>
+    </section>
+
+    <section class="section-space">
+      <div class="section-heading">
+        <div>
+          <span class="tag">BOOKINGS</span>
+          <h2>My Tickets</h2>
+        </div>
+        <button id="refreshTicketsButton" class="secondary-button">Refresh</button>
+      </div>
+
+      <div id="ticketsGrid" class="card-grid"></div>
+
+      <div id="ticketsEmptyState" class="empty-state">
+        <h3>No tickets yet</h3>
+        <p>Bookings made by the connected wallet will appear here.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <div id="loadingOverlay" class="loading hidden">
+    <div class="spinner"></div>
+    <p id="loadingMessage">Waiting for transaction...</p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.17.0/dist/ethers.umd.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/wallet.js"></script>
+  <script src="js/customer.js"></script>
+</body>
+</html>
